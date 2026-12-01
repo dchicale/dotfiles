@@ -1,0 +1,4 @@
+# Copy to ~/.Brewfile.local. That file is never versioned.
+# Private taps and tools for this machine only; bootstrap.sh installs it after the main Brewfile.
+# tap "org/tap", "git@github.com:org/homebrew-tap.git"
+# brew "org/tap/tool"

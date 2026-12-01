@@ -1,0 +1,12 @@
+[user]
+	name = Danilo Chicale
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential
+
+# Email and other machine-specific settings, never versioned. Model: git/gitconfig.local.example
+[include]
+	path = ~/.gitconfig.local

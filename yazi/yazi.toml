@@ -1,0 +1,13 @@
+# Yazi file manager. Images preview in the side pane through the kitty graphics protocol (Ghostty).
+
+[opener]
+# Rendered markdown with inline images. `-w` reloads when the file changes.
+markdown = [
+  { run = "mdfried -w %s1", block = true, desc = "Preview (mdfried)", for = "unix" },
+]
+
+[open]
+# Enter opens markdown in mdfried; `O` (open interactively) still offers $EDITOR.
+prepend_rules = [
+  { url = "*.{md,markdown,mdx}", use = [ "markdown", "edit" ] },
+]

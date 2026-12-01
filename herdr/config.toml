@@ -1,0 +1,87 @@
+onboarding = false
+
+# Mirrors ~/.tmux.conf: catppuccin mocha.
+[theme]
+name = "catppuccin"
+
+# Sidebar and panels use catppuccin mantle/base (bluish) by default.
+# Reset them so they share the terminal's black, like the panes and nvim.
+[theme.custom]
+panel_bg = "reset"
+sidebar_bg = "reset"
+
+[keys]
+# tmux: set -g prefix C-a
+prefix = "ctrl+a"
+
+# tmux: bind s split-window -v (stacked), bind v split-window -h (side by side)
+split_horizontal = ["prefix+s", "prefix+minus"]
+split_vertical = "prefix+v"
+# prefix+s was herdr's settings key; moved out of the way.
+settings = "prefix+shift+s"
+
+# tmux: bind h/j/k/l select-pane, plus the default prefix+arrows
+focus_pane_left = ["prefix+h", "prefix+left"]
+focus_pane_down = ["prefix+j", "prefix+down"]
+focus_pane_up = ["prefix+k", "prefix+up"]
+focus_pane_right = ["prefix+l", "prefix+right"]
+
+# tmux defaults kept alongside herdr's own bindings
+detach = ["prefix+d", "prefix+q"]
+rename_tab = ["prefix+comma", "prefix+shift+t"]
+close_tab = ["prefix+ampersand", "prefix+shift+x"]
+last_pane = "prefix+;"
+# tmux-sensible: prefix C-n / C-p
+next_tab = ["prefix+n", "prefix+ctrl+n"]
+previous_tab = ["prefix+p", "prefix+ctrl+p"]
+
+# vim-tmux-navigator: C-h/C-j/C-k/C-l and C-Left/C-Right without prefix,
+# passed through to vim/nvim/fzf when one is running in the focused pane.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "~/.config/herdr/vim-nav.sh left ctrl+h"
+description = "focus pane left (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "~/.config/herdr/vim-nav.sh down ctrl+j"
+description = "focus pane down (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "~/.config/herdr/vim-nav.sh up ctrl+k"
+description = "focus pane up (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "~/.config/herdr/vim-nav.sh right ctrl+l"
+description = "focus pane right (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+left"
+type = "shell"
+command = "~/.config/herdr/vim-nav.sh left ctrl+left"
+description = "focus pane left (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+right"
+type = "shell"
+command = "~/.config/herdr/vim-nav.sh right ctrl+right"
+description = "focus pane right (vim-aware)"
+
+[ui]
+status_indicators = "symbols"
+# tmux: set -g mouse on
+mouse_capture = true
+# tmux status line sits at the bottom
+tab_bar_position = "bottom"
+
+[ui.sound]
+enabled = false
+
+[ui.toast]
+delivery = "system"

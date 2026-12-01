@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Symlinks the versioned configs into place, on macOS and Linux.
+# An existing file is moved to ~/.dotfiles-backup/<timestamp>/ before it is replaced.
+#
+# Usage: ./install.sh [--dry-run]
+set -euo pipefail
+
+repo="$(cd "$(dirname "$0")" && pwd)"
+backup="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+dry=false
+[[ "${1:-}" == "--dry-run" ]] && dry=true
+
+# The only destinations that differ between systems.
+case "$(uname -s)" in
+  Darwin)
+    ghostty_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
+    vscode_dir="$HOME/Library/Application Support/Code/User"
+    ;;
+  Linux)
+    ghostty_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+    vscode_dir="${XDG_CONFIG_HOME:-$HOME/.config}/Code/User"
+    ;;
+  *)
+    echo "sistema não suportado: $(uname -s)" >&2
+    exit 1
+    ;;
+esac
+
+# source (relative to the repo) | destination
+links=(
+  "zsh/zshrc|$HOME/.zshrc"
+  "zsh/zshenv|$HOME/.zshenv"
+  "nvim|$HOME/.config/nvim"
+  "tmux/tmux.conf|$HOME/.tmux.conf"
+  "herdr/config.toml|$HOME/.config/herdr/config.toml"
+  "herdr/vim-nav.sh|$HOME/.config/herdr/vim-nav.sh"
+  "ghostty/config|$ghostty_dir/config"
+  "git/gitconfig|$HOME/.gitconfig"
+  "git/ignore|$HOME/.config/git/ignore"
+  "btop/btop.conf|$HOME/.config/btop/btop.conf"
+  "yazi/yazi.toml|$HOME/.config/yazi/yazi.toml"
+  "vscode/settings.json|$vscode_dir/settings.json"
+  "opencode/opencode.json|$HOME/.config/opencode/opencode.json"
+  "ssh/config|$HOME/.ssh/config"
+)
+
+run() { if $dry; then echo "  [dry-run] $*"; else "$@"; fi; }
+
+for entry in "${links[@]}"; do
+  src="$repo/${entry%%|*}"
+  dst="${entry#*|}"
+
+  if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+    echo "ok      $dst"
+    continue
+  fi
+
+  echo "link    $dst -> $src"
+  run mkdir -p "$(dirname "$dst")"
+  if [[ -e "$dst" || -L "$dst" ]]; then
+    rel="${dst#"$HOME"/}"
+    run mkdir -p "$backup/$(dirname "$rel")"
+    run mv "$dst" "$backup/$rel"
+    echo "        backup em $backup/$rel"
+  fi
+  run ln -s "$src" "$dst"
+done
+
+run chmod 700 "$HOME/.ssh"
+
+if [[ ! -f "$HOME/.zshrc.local" ]]; then
+  echo
+  echo "Falta ~/.zshrc.local (tokens). Modelo: $repo/zsh/zshrc.local.example"
+fi
+echo
+echo "claude/ não é ligado por symlink: veja a seção Claude Code do README."

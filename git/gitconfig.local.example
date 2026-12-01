@@ -1,0 +1,3 @@
+# Copy to ~/.gitconfig.local and fill in. That file is never versioned.
+[user]
+	email = you@example.com

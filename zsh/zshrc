@@ -1,0 +1,53 @@
+# Homebrew: /opt/homebrew on Apple Silicon, /home/linuxbrew/.linuxbrew on Linux
+for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew /usr/local/bin/brew; do
+  if [ -x "$brew_bin" ]; then eval "$("$brew_bin" shellenv)"; break; fi
+done
+unset brew_bin
+
+# nvm (installed with Homebrew)
+export NVM_DIR="$HOME/.nvm"
+if [ -n "$HOMEBREW_PREFIX" ]; then
+  [ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+  [ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
+fi
+
+export MANPAGER="nvim +Man!"
+
+# Editor
+alias v="nvim"
+alias vi="nvim"
+alias vim="nvim"
+
+# Listing
+alias l='eza --long -B'
+alias ll='l --all'
+alias ls='eza --oneline'
+
+# Tools
+alias lzd='lazydocker'
+alias lzg='lazygit'
+alias ff='fastfetch'
+
+# Claude Code
+alias claude-yolo='claude --allow-dangerously-skip-permissions'
+alias claude='claude-yolo'
+alias claide='claude'
+
+# whisper.cpp (experimental, since 2026-05-08). Expects a build in ~/git/whisper.cpp.
+WHISPER_DIR="$HOME/git/whisper.cpp"
+alias whisper="$WHISPER_DIR/build/bin/whisper-cli -m $WHISPER_DIR/models/ggml-base.en.bin"
+alias whisperrt="$WHISPER_DIR/build/bin/whisper-stream -m $WHISPER_DIR/models/ggml-base.en.bin -t 8 --step 500 --length 5000 --keep 200"
+alias whisperrt-pt="$WHISPER_DIR/build/bin/whisper-stream -m $WHISPER_DIR/models/ggml-base.bin -l pt -t 8 --step 500 --length 5000 --keep 200"
+alias whisperrt-en="$WHISPER_DIR/build/bin/whisper-stream -m $WHISPER_DIR/models/ggml-base.bin -l en -t 8 --step 500 --length 5000 --keep 200"
+alias whisperrt-auto="$WHISPER_DIR/build/bin/whisper-stream -m $WHISPER_DIR/models/ggml-base.bin -l auto -t 8 --step 500 --length 5000 --keep 200"
+
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# uv / mise shims
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# Secrets and machine-specific settings live outside the repo.
+[ -f "$HOME/.zshrc.local" ] && . "$HOME/.zshrc.local"

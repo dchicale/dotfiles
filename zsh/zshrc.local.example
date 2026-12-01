@@ -1,0 +1,6 @@
+# Copy to ~/.zshrc.local and fill in. That file is never versioned.
+export HOMEBREW_GITHUB_API_TOKEN=""   # also used by the GitHub MCP server (claude/mcp.json)
+export NPM_TOKEN=""
+
+# Aliases for tools that exist only on this machine
+# alias c='some-work-cli'

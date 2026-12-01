@@ -1,0 +1,40 @@
+{
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "workbench.startupEditor": "none",
+    "workbench.iconTheme": "catppuccin-mocha",
+    "workbench.colorTheme": "GitHub Dark Colorblind (Beta)",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.coverage": true,
+        "**/.pytest_cache": true,
+        "**/.ruff_cache": true
+    },
+    "editor.minimap.enabled": false,
+    "explorer.confirmPasteNative": false,
+    "chat.viewSessions.orientation": "stacked",
+    "security.workspace.trust.untrustedFiles": "open",
+    "vim.highlightedyank.enable": true,
+    "vim.highlightedyank.duration": 350,
+    "editor.lineNumbers": "off",
+    "vim.smartRelativeLine": true,
+    "makefile.configureOnOpen": true,
+    "explorer.confirmDelete": false,
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki/*": true,
+        "https://mcp.slack.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://docs.slack.dev": {
+            "approveRequest": false,
+            "approveResponse": true
+        }
+    },
+    "git.enableSmartCommit": true,
+    "explorer.confirmDragAndDrop": false,
+    "git.confirmSync": false,
+    "git.ignoreRebaseWarning": true,
+    "extensions.ignoreRecommendations": true,
+    "chat.titleBar.openInAgentsWindow.enabled": false
+}
