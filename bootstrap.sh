@@ -20,7 +20,7 @@ if [[ "$os" == "Linux" ]]; then
   elif have pacman; then
     sudo pacman -S --needed --noconfirm base-devel procps-ng curl file git zsh wl-clipboard xclip
   else
-    echo "gerenciador de pacotes não reconhecido: instale à mão compilador C, curl, git, zsh e wl-clipboard ou xclip" >&2
+    echo "unknown package manager: install a C compiler, curl, git, zsh and wl-clipboard or xclip by hand" >&2
   fi
 fi
 
@@ -49,10 +49,10 @@ have herdr && herdr integration install claude || true
 
 # zsh as the login shell (macOS already uses it).
 if [[ "$os" == "Linux" && "$(basename "${SHELL:-}")" != "zsh" ]]; then
-  chsh -s "$(command -v zsh)" || echo "não consegui trocar o shell: rode chsh -s \$(command -v zsh)" >&2
+  chsh -s "$(command -v zsh)" || echo "could not change the login shell: run chsh -s \$(command -v zsh)" >&2
 fi
 
 echo
-echo "Pronto. Agora: ./install.sh, criar ~/.zshrc.local e ~/.gitconfig.local e abrir o nvim (os plugins instalam sozinhos)."
-[[ "$os" == "Linux" ]] && echo "Ghostty no Linux: instale pelo pacote da distro, https://ghostty.org/docs/install/binary"
+echo "Done. Next: ./install.sh, create ~/.zshrc.local and ~/.gitconfig.local, then open nvim (plugins install themselves)."
+[[ "$os" == "Linux" ]] && echo "Ghostty on Linux: install the distro package, https://ghostty.org/docs/install/binary"
 exit 0

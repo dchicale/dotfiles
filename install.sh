@@ -21,7 +21,7 @@ case "$(uname -s)" in
     vscode_dir="${XDG_CONFIG_HOME:-$HOME/.config}/Code/User"
     ;;
   *)
-    echo "sistema não suportado: $(uname -s)" >&2
+    echo "unsupported system: $(uname -s)" >&2
     exit 1
     ;;
 esac
@@ -39,6 +39,7 @@ links=(
   "git/ignore|$HOME/.config/git/ignore"
   "btop/btop.conf|$HOME/.config/btop/btop.conf"
   "yazi/yazi.toml|$HOME/.config/yazi/yazi.toml"
+  "rex|$HOME/.config/rex"
   "vscode/settings.json|$vscode_dir/settings.json"
   "opencode/opencode.json|$HOME/.config/opencode/opencode.json"
   "ssh/config|$HOME/.ssh/config"
@@ -61,7 +62,7 @@ for entry in "${links[@]}"; do
     rel="${dst#"$HOME"/}"
     run mkdir -p "$backup/$(dirname "$rel")"
     run mv "$dst" "$backup/$rel"
-    echo "        backup em $backup/$rel"
+    echo "        backed up to $backup/$rel"
   fi
   run ln -s "$src" "$dst"
 done
@@ -70,7 +71,7 @@ run chmod 700 "$HOME/.ssh"
 
 if [[ ! -f "$HOME/.zshrc.local" ]]; then
   echo
-  echo "Falta ~/.zshrc.local (tokens). Modelo: $repo/zsh/zshrc.local.example"
+  echo "Missing ~/.zshrc.local (tokens). Template: $repo/zsh/zshrc.local.example"
 fi
 echo
-echo "claude/ não é ligado por symlink: veja a seção Claude Code do README."
+echo "claude/ is not symlinked: see the Claude Code section of the README."

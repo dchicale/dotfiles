@@ -1,98 +1,99 @@
 # dotfiles
 
-Configuração do meu ambiente de desenvolvimento: zsh, Neovim, tmux, Herdr, Ghostty e ferramentas de apoio. Funciona em macOS (Apple Silicon) e Linux, com os mesmos arquivos nos dois.
+My development environment: zsh, Neovim, tmux, Herdr, Rex, Ghostty and supporting tools. Works on macOS (Apple Silicon) and Linux, with the same files on both.
 
-## Máquina nova
+## New machine
 
 ```bash
-git clone <este repositório> ~/git/dotfiles && cd ~/git/dotfiles
-./bootstrap.sh            # pacotes de base, Homebrew, Brewfile e o que é instalado fora do brew
-./install.sh --dry-run    # mostra os symlinks que serão criados
-./install.sh              # cria os symlinks, com backup do que já existir
-cp zsh/zshrc.local.example ~/.zshrc.local   # e preencha os tokens
-cp git/gitconfig.local.example ~/.gitconfig.local   # e preencha o e-mail
+git clone <this repository> ~/git/dotfiles && cd ~/git/dotfiles
+./bootstrap.sh            # base packages, Homebrew, the Brewfile and tools installed outside brew
+./install.sh --dry-run    # shows the symlinks that will be created
+./install.sh              # creates the symlinks, backing up anything already there
+cp zsh/zshrc.local.example ~/.zshrc.local   # then fill in the tokens
+cp git/gitconfig.local.example ~/.gitconfig.local   # then fill in the email
 ```
 
-O `install.sh` move qualquer arquivo existente para `~/.dotfiles-backup/<data>/` antes de trocar pelo symlink. Rodar de novo não faz nada no que já está ligado.
+`install.sh` moves any existing file to `~/.dotfiles-backup/<date>/` before replacing it with the symlink. Running it again leaves already linked files alone.
 
-## macOS e Linux
+## macOS and Linux
 
-Os dois sistemas usam o mesmo `Brewfile`, com Homebrew também no Linux. Assim as versões das ferramentas ficam iguais e nada depende do nome de pacote de cada distro.
+Both systems use the same `Brewfile`, with Homebrew on Linux too. Tool versions stay the same and nothing depends on each distro's package names.
 
-O que muda por sistema:
+What changes per system:
 
 | | macOS | Linux |
 |---|---|---|
-| Pacotes de base | já vêm com o sistema | `bootstrap.sh` instala compilador, git, zsh e clipboard por `apt`, `dnf` ou `pacman` |
-| Ghostty | cask no `Brewfile` | pacote da distro: <https://ghostty.org/docs/install/binary> |
-| Config do Ghostty | `~/Library/Application Support/com.mitchellh.ghostty/config` | `~/.config/ghostty/config` |
-| Config do VS Code | `~/Library/Application Support/Code/User/` | `~/.config/Code/User/` |
-| Clipboard do tmux | `pbcopy` | `wl-copy` (Wayland) ou `xclip` (X11), escolhido sozinho |
-| Shell de login | zsh por padrão | `bootstrap.sh` troca para zsh com `chsh` |
-| `terminal-notifier` | instalado | não existe |
+| Base packages | ship with the system | `bootstrap.sh` installs a compiler, git, zsh and a clipboard tool with `apt`, `dnf` or `pacman` |
+| Ghostty | cask in the `Brewfile` | distro package: <https://ghostty.org/docs/install/binary> |
+| Ghostty config | `~/Library/Application Support/com.mitchellh.ghostty/config` | `~/.config/ghostty/config` |
+| VS Code config | `~/Library/Application Support/Code/User/` | `~/.config/Code/User/` |
+| tmux clipboard | `pbcopy` | `wl-copy` (Wayland) or `xclip` (X11), picked automatically |
+| Login shell | zsh by default | `bootstrap.sh` switches to zsh with `chsh` |
+| `terminal-notifier` | installed | not available |
 
-Só o Ghostty tem configuração versionada. Para outro terminal com GPU (kitty, WezTerm, Alacritty), o resto do setup funciona igual; falta só replicar fundo preto `#000000` e opacidade 0.95.
+Ghostty is the only terminal whose config `install.sh` links (`alacritty/` is an older config, kept but not linked). With another GPU terminal (kitty, WezTerm, Alacritty) the rest of the setup works the same; only the black `#000000` background and 0.95 opacity need to be replicated.
 
-## O que tem aqui
+## What's here
 
-| Pasta | Destino | Notas |
+| Folder | Destination | Notes |
 |---|---|---|
-| `zsh/zshrc`, `zsh/zshenv` | `~/.zshrc`, `~/.zshenv` | Aliases e PATH. Sem segredo: tokens ficam em `~/.zshrc.local` |
-| `nvim/` | `~/.config/nvim/` | A pasta inteira é o symlink, então o `nvim-pack-lock.json` atualizado pelo Neovim já cai no repositório |
-| `tmux/tmux.conf` | `~/.tmux.conf` | Plugins via tpm: `prefixo + I` na primeira vez |
-| `herdr/` | `~/.config/herdr/` | Só `config.toml` e `vim-nav.sh`; o resto da pasta é estado do servidor |
-| `ghostty/config` | varia por sistema | Ver tabela acima |
-| `git/` | `~/.gitconfig`, `~/.config/git/ignore` | Credencial vem do `gh auth login`. E-mail fica em `~/.gitconfig.local` |
+| `zsh/zshrc`, `zsh/zshenv` | `~/.zshrc`, `~/.zshenv` | Aliases and PATH. No secrets: tokens live in `~/.zshrc.local` |
+| `nvim/` | `~/.config/nvim/` | The whole folder is the symlink, so the `nvim-pack-lock.json` that Neovim updates lands in the repository |
+| `tmux/tmux.conf` | `~/.tmux.conf` | Plugins through tpm: `prefix + I` the first time |
+| `herdr/` | `~/.config/herdr/` | Only `config.toml` and `vim-nav.sh`; the rest of the folder is server state |
+| `rex/` | `~/.config/rex/` | Rex terminal: `init.lua` (keybindings, `ctrl+a` prefix like tmux and Herdr) and the Catppuccin Mocha Black theme |
+| `ghostty/config` | depends on the system | See the table above |
+| `git/` | `~/.gitconfig`, `~/.config/git/ignore` | Credentials come from `gh auth login`. Email lives in `~/.gitconfig.local` |
 | `btop/btop.conf` | `~/.config/btop/btop.conf` | |
-| `vscode/settings.json` | varia por sistema | Extensões estão no `Brewfile`, instaladas só se o comando `code` existir |
-| `yazi/yazi.toml` | `~/.config/yazi/yazi.toml` | Enter em `.md` abre no `mdfried`, com imagens |
+| `vscode/settings.json` | depends on the system | Extensions are in the `Brewfile`, installed only if the `code` command exists |
+| `yazi/yazi.toml` | `~/.config/yazi/yazi.toml` | Enter on a `.md` file opens it in `mdfried`, with images |
 | `opencode/opencode.json` | `~/.config/opencode/opencode.json` | |
-| `ssh/config` | `~/.ssh/config` | Só o `config`. Chave nunca entra aqui |
-| `claude/` | não é ligado | Ver abaixo |
-| `Brewfile` | — | Fórmulas, extensões do VS Code e pacotes globais de cargo, uv e npm |
+| `ssh/config` | `~/.ssh/config` | Only the `config`. Keys never go here |
+| `claude/` | not linked | See below |
+| `Brewfile` | — | Formulae, VS Code extensions and global cargo, uv and npm packages |
 
 ## Claude Code
 
-Só `claude/mcp.json` é versionado, como cópia de referência de `~/.claude/mcp.json`. O `settings.json` fica fora: o Claude Code e os instaladores de plugin reescrevem o arquivo, e ele traz caminhos absolutos da máquina e plugins do trabalho.
+Only `claude/mcp.json` is versioned, as a reference copy of `~/.claude/mcp.json`. `settings.json` stays out: Claude Code and plugin installers rewrite it, and it holds absolute paths from the machine and work plugins.
 
-Em uma máquina nova: instale os plugins, deixe que eles recriem os hooks e configure `env`, `permissions` e `enabledPlugins` à mão. Os hooks, agentes e skills de `~/.claude/` vêm desses instaladores e não são versionados aqui.
+On a new machine: install the plugins, let them recreate their hooks, and set `env`, `permissions` and `enabledPlugins` by hand. The hooks, agents and skills in `~/.claude/` come from those installers and are not versioned here.
 
-O servidor MCP do GitHub lê o token de `HOMEBREW_GITHUB_API_TOKEN`, definido no `~/.zshrc.local`.
+The GitHub MCP server reads its token from `HOMEBREW_GITHUB_API_TOKEN`, set in `~/.zshrc.local`.
 
-## Atualizar
+## Updating
 
-Os arquivos ligados por symlink são editados no lugar e a mudança já aparece em `git status`. Para o resto:
+Symlinked files are edited in place, and changes show up in `git status` right away. For the rest:
 
 ```bash
 cp ~/.claude/mcp.json claude/
 ```
 
-O `Brewfile` é editado à mão. `brew bundle dump --force` apagaria os blocos condicionais de macOS e de VS Code; para ver o que mudou, gere em outro arquivo e compare:
+The `Brewfile` is edited by hand. `brew bundle dump --force` would drop the macOS and VS Code conditional blocks; to see what changed, dump to another file and compare:
 
 ```bash
-brew bundle dump --file=/tmp/Brewfile.atual --force && diff Brewfile /tmp/Brewfile.atual
+brew bundle dump --file=/tmp/Brewfile.current --force && diff Brewfile /tmp/Brewfile.current
 ```
 
-## Configuração local
+## Local configuration
 
-O repositório é público. O que vale só para uma máquina, como e-mail, ferramentas e taps do trabalho e aliases delas, fica em arquivos `.local` na home, nunca versionados:
+This repository is public. Anything that applies to one machine only, such as email, work tools and taps and their aliases, lives in `.local` files in the home directory and is never versioned:
 
-| Arquivo | Carregado por | Modelo |
+| File | Loaded by | Template |
 |---|---|---|
 | `~/.zshrc.local` | `zsh/zshrc` | `zsh/zshrc.local.example` |
-| `~/.gitconfig.local` | `[include]` do `git/gitconfig` | `git/gitconfig.local.example` |
-| `~/.Brewfile.local` | `bootstrap.sh`, depois do `Brewfile` | `Brewfile.local.example` |
+| `~/.gitconfig.local` | the `[include]` in `git/gitconfig` | `git/gitconfig.local.example` |
+| `~/.Brewfile.local` | `bootstrap.sh`, after the `Brewfile` | `Brewfile.local.example` |
 
-## O que fica de fora, de propósito
+## Left out on purpose
 
-- Credenciais: `~/.npmrc`, `~/.config/gh/hosts.yml`, chaves de `~/.ssh/`, `~/.kube/config`, `~/.docker/config.json`, `~/.claude.json`.
-- `~/.aws/config` e `~/.granted/config`: só têm perfis e IDs de conta, mas não devem ir para repositório que possa ficar público.
-- Históricos, caches e runtimes (`.zsh_history`, `.cache`, `.nvm`, `.cargo`, `.rustup`).
-- starship, lazygit, lazydocker e k9s: usam a configuração padrão.
-- `sensei`: binário em `~/.local/bin` sem instalador público conhecido; instalar à parte.
+- Credentials: `~/.npmrc`, `~/.config/gh/hosts.yml`, keys in `~/.ssh/`, `~/.kube/config`, `~/.docker/config.json`, `~/.claude.json`.
+- `~/.aws/config` and `~/.granted/config`: they only hold profiles and account IDs, but don't belong in a repository that may be public.
+- History, caches and runtimes (`.zsh_history`, `.cache`, `.nvm`, `.cargo`, `.rustup`).
+- starship, lazygit, lazydocker and k9s: they use their default config.
+- `sensei`: a binary in `~/.local/bin` with no known public installer; install it separately.
 
-## Pendências conhecidas
+## Known gaps
 
-- O `bootstrap.sh` não foi executado de ponta a ponta em máquina limpa. No Linux, o `install.sh` e o carregamento de zsh, tmux e git foram testados em contêiner Ubuntu 24.04.
-- `ivoryheart/tap/herdr-world` é tap de terceiro: não confirmei se tem build para Linux. Se o `brew bundle` falhar nele, mova a linha para o bloco `if OS.mac?`.
-- Os pacotes globais de npm do `Brewfile` (`pnpm`, `yarn`) precisam de um Node ativo: rode `nvm install --lts` antes, se o `brew bundle` reclamar.
+- `bootstrap.sh` has not been run end to end on a clean machine. On Linux, `install.sh` and loading zsh, tmux and git were tested in an Ubuntu 24.04 container.
+- `ivoryheart/tap/herdr-world` is a third-party tap: Linux builds are unconfirmed. If `brew bundle` fails on it, move the line into the `if OS.mac?` block.
+- The global npm packages in the `Brewfile` (`pnpm`, `yarn`) need an active Node: run `nvm install --lts` first if `brew bundle` complains.
