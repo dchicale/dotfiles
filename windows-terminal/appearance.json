@@ -1,0 +1,10 @@
+{
+  "colorScheme": "Catppuccin Mocha Black",
+  "font": { "face": "JetBrainsMono Nerd Font", "size": 12 },
+  "opacity": 95,
+  "useAcrylic": false,
+  "cursorShape": "filledBox",
+  "intenseTextStyle": "bold",
+  "padding": "4",
+  "scrollbarState": "hidden"
+}

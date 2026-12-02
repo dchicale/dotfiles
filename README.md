@@ -25,14 +25,16 @@ What changes per system:
 |---|---|---|
 | Base packages | Command Line Tools (`xcode-select --install`) | `bootstrap.sh` installs a compiler, git, zsh, a clipboard tool, imagemagick, redis and sdl2 with `apt`, `dnf` or `pacman` |
 | imagemagick, redis, sdl2 | through Homebrew if it is installed, otherwise by hand (optional) | system packages |
-| Ghostty | through Homebrew if it is installed, otherwise <https://ghostty.org/download> | distro package: <https://ghostty.org/docs/install/binary>. Not used on WSL |
+| Ghostty | through Homebrew if it is installed, otherwise <https://ghostty.org/download> | distro package: <https://ghostty.org/docs/install/binary>. Not used on WSL: Windows Terminal gets the same look (see below) |
 | Ghostty config | `~/Library/Application Support/com.mitchellh.ghostty/config` | `~/.config/ghostty/config` |
 | VS Code config | `~/Library/Application Support/Code/User/` | `~/.config/Code/User/` |
 | tmux clipboard | `pbcopy` | `wl-copy` (Wayland, including WSLg on WSL) or `xclip` (X11), picked automatically |
 | Login shell | zsh by default | `bootstrap.sh` switches to zsh with `chsh` |
 | `terminal-notifier` | through Homebrew if it is installed | not available |
 
-Ghostty is the only terminal whose config `install.sh` links (`alacritty/` is an older config, kept but not linked). With another GPU terminal (kitty, WezTerm, Alacritty) the rest of the setup works the same; only the black `#000000` background and 0.95 opacity need to be replicated.
+Ghostty is the only terminal whose config `install.sh` links (`alacritty/` is an older config, kept but not linked). On WSL, `install.sh` also runs `windows-terminal/apply.sh`, which merges the Rex theme (Catppuccin Mocha Black on `#000000`), 95% opacity and JetBrainsMono Nerd Font (Ghostty's default font) into Windows Terminal's `settings.json`, on the defaults and on every existing profile, so Windows PowerShell running `wsl` and the Ubuntu profile look the same. It backs up `settings.json` next to itself first and installs the font for the Windows user if it is missing. The look itself lives in `windows-terminal/appearance.json`; the colors are always read from `rex/themes/`.
+
+With another GPU terminal (kitty, WezTerm, Alacritty) the rest of the setup works the same; only the black `#000000` background and 0.95 opacity need to be replicated.
 
 ## What's here
 
@@ -51,6 +53,7 @@ Ghostty is the only terminal whose config `install.sh` links (`alacritty/` is an
 | `yazi/yazi.toml` | `~/.config/yazi/yazi.toml` | Enter on a `.md` file opens it in `mdfried`, with images |
 | `opencode/opencode.json` | `~/.config/opencode/opencode.json` | |
 | `ssh/config` | `~/.ssh/config` | Only the `config`. Keys never go here |
+| `windows-terminal/` | merged into Windows Terminal's `settings.json` (WSL only) | `appearance.json` plus the Rex theme, applied by `apply.sh` |
 | `claude/` | not linked | See below |
 
 ## Claude Code

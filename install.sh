@@ -70,6 +70,12 @@ done
 
 run chmod 700 "$HOME/.ssh"
 
+# WSL: Windows Terminal can't read a symlink into WSL, so its settings are merged instead.
+if grep -qi microsoft /proc/version 2>/dev/null; then
+  echo
+  if $dry; then "$repo/windows-terminal/apply.sh" --dry-run; else "$repo/windows-terminal/apply.sh"; fi
+fi
+
 if [[ ! -f "$HOME/.zshrc.local" ]]; then
   echo
   echo "Missing ~/.zshrc.local (tokens). Template: $repo/zsh/zshrc.local.example"
