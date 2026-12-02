@@ -1,15 +1,14 @@
-# Homebrew: /opt/homebrew on Apple Silicon, /home/linuxbrew/.linuxbrew on Linux
-for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew /usr/local/bin/brew; do
-  if [ -x "$brew_bin" ]; then eval "$("$brew_bin" shellenv)"; break; fi
-done
-unset brew_bin
-
-# nvm (installed with Homebrew)
-export NVM_DIR="$HOME/.nvm"
-if [ -n "$HOMEBREW_PREFIX" ]; then
-  [ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
-  [ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
+# Homebrew is optional and macOS only: loaded if present, nothing here needs it.
+if [[ "$OSTYPE" == darwin* ]]; then
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$brew_bin" ]; then eval "$("$brew_bin" shellenv)"; break; fi
+  done
+  unset brew_bin
 fi
+
+# mise: every CLI tool and runtime (node, go, uv...), see mise/config.toml.
+# ~/.local/bin (where mise lives) is on PATH from zshenv.
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 export MANPAGER="nvim +Man!"
 
@@ -45,9 +44,6 @@ command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
-
-# uv / mise shims
-[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 # Secrets and machine-specific settings live outside the repo.
 [ -f "$HOME/.zshrc.local" ] && . "$HOME/.zshrc.local"

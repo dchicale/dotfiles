@@ -1,0 +1,5 @@
+# Copy to ~/.config/mise/conf.d/local.toml. That file is never versioned.
+# Tools for this machine only (work CLIs, private releases); mise loads it after config.toml.
+[tools]
+# "github:org/private-tool" = "latest"
+# "npm:@org/cli" = "latest"

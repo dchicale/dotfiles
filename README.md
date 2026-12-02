@@ -6,7 +6,7 @@ My development environment: zsh, Neovim, tmux, Herdr, Rex, Ghostty and supportin
 
 ```bash
 git clone <this repository> ~/git/dotfiles && cd ~/git/dotfiles
-./bootstrap.sh            # base packages, Homebrew, the Brewfile and tools installed outside brew
+./bootstrap.sh            # base packages, then every CLI tool through mise
 ./install.sh --dry-run    # shows the symlinks that will be created
 ./install.sh              # creates the symlinks, backing up anything already there
 cp zsh/zshrc.local.example ~/.zshrc.local   # then fill in the tokens
@@ -17,19 +17,20 @@ cp git/gitconfig.local.example ~/.gitconfig.local   # then fill in the email
 
 ## macOS and Linux
 
-Both systems use the same `Brewfile`, with Homebrew on Linux too. Tool versions stay the same and nothing depends on each distro's package names.
+Both systems use the same `mise/config.toml`: [mise](https://mise.jdx.dev) installs every CLI tool, Node, Go, uv and the global npm, cargo and Python packages from prebuilt binaries, the same versions on both. Homebrew is not needed anywhere. The system package manager only installs a compiler and a few libraries.
 
 What changes per system:
 
 | | macOS | Linux |
 |---|---|---|
-| Base packages | ship with the system | `bootstrap.sh` installs a compiler, git, zsh and a clipboard tool with `apt`, `dnf` or `pacman` |
-| Ghostty | cask in the `Brewfile` | distro package: <https://ghostty.org/docs/install/binary> |
+| Base packages | Command Line Tools (`xcode-select --install`) | `bootstrap.sh` installs a compiler, git, zsh, a clipboard tool, imagemagick, redis and sdl2 with `apt`, `dnf` or `pacman` |
+| imagemagick, redis, sdl2 | through Homebrew if it is installed, otherwise by hand (optional) | system packages |
+| Ghostty | through Homebrew if it is installed, otherwise <https://ghostty.org/download> | distro package: <https://ghostty.org/docs/install/binary>. Not used on WSL |
 | Ghostty config | `~/Library/Application Support/com.mitchellh.ghostty/config` | `~/.config/ghostty/config` |
 | VS Code config | `~/Library/Application Support/Code/User/` | `~/.config/Code/User/` |
-| tmux clipboard | `pbcopy` | `wl-copy` (Wayland) or `xclip` (X11), picked automatically |
+| tmux clipboard | `pbcopy` | `wl-copy` (Wayland, including WSLg on WSL) or `xclip` (X11), picked automatically |
 | Login shell | zsh by default | `bootstrap.sh` switches to zsh with `chsh` |
-| `terminal-notifier` | installed | not available |
+| `terminal-notifier` | through Homebrew if it is installed | not available |
 
 Ghostty is the only terminal whose config `install.sh` links (`alacritty/` is an older config, kept but not linked). With another GPU terminal (kitty, WezTerm, Alacritty) the rest of the setup works the same; only the black `#000000` background and 0.95 opacity need to be replicated.
 
@@ -45,12 +46,12 @@ Ghostty is the only terminal whose config `install.sh` links (`alacritty/` is an
 | `ghostty/config` | depends on the system | See the table above |
 | `git/` | `~/.gitconfig`, `~/.config/git/ignore` | Credentials come from `gh auth login`. Email lives in `~/.gitconfig.local` |
 | `btop/btop.conf` | `~/.config/btop/btop.conf` | |
-| `vscode/settings.json` | depends on the system | Extensions are in the `Brewfile`, installed only if the `code` command exists |
+| `vscode/settings.json` | depends on the system | Extensions are listed in `vscode/extensions.txt`, installed by `bootstrap.sh` only if the `code` command exists |
+| `mise/config.toml` | `~/.config/mise/config.toml` | Every CLI tool, runtime and global package. `mise install` installs, `mise upgrade` updates |
 | `yazi/yazi.toml` | `~/.config/yazi/yazi.toml` | Enter on a `.md` file opens it in `mdfried`, with images |
 | `opencode/opencode.json` | `~/.config/opencode/opencode.json` | |
 | `ssh/config` | `~/.ssh/config` | Only the `config`. Keys never go here |
 | `claude/` | not linked | See below |
-| `Brewfile` | — | Formulae, VS Code extensions and global cargo, uv and npm packages |
 
 ## Claude Code
 
@@ -68,11 +69,7 @@ Symlinked files are edited in place, and changes show up in `git status` right a
 cp ~/.claude/mcp.json claude/
 ```
 
-The `Brewfile` is edited by hand. `brew bundle dump --force` would drop the macOS and VS Code conditional blocks; to see what changed, dump to another file and compare:
-
-```bash
-brew bundle dump --file=/tmp/Brewfile.current --force && diff Brewfile /tmp/Brewfile.current
-```
+To add a tool, `mise use -g <tool>` writes it straight into `mise/config.toml` through the symlink. `mise registry` lists the short names; anything with GitHub releases also works as `github:owner/repo`.
 
 ## Local configuration
 
@@ -82,18 +79,17 @@ This repository is public. Anything that applies to one machine only, such as em
 |---|---|---|
 | `~/.zshrc.local` | `zsh/zshrc` | `zsh/zshrc.local.example` |
 | `~/.gitconfig.local` | the `[include]` in `git/gitconfig` | `git/gitconfig.local.example` |
-| `~/.Brewfile.local` | `bootstrap.sh`, after the `Brewfile` | `Brewfile.local.example` |
+| `~/.config/mise/conf.d/local.toml` | mise, after `config.toml` | `mise/local.toml.example` |
 
 ## Left out on purpose
 
 - Credentials: `~/.npmrc`, `~/.config/gh/hosts.yml`, keys in `~/.ssh/`, `~/.kube/config`, `~/.docker/config.json`, `~/.claude.json`.
 - `~/.aws/config` and `~/.granted/config`: they only hold profiles and account IDs, but don't belong in a repository that may be public.
-- History, caches and runtimes (`.zsh_history`, `.cache`, `.nvm`, `.cargo`, `.rustup`).
+- History, caches and runtimes (`.zsh_history`, `.cache`, `.local/share/mise`, `.cargo`, `.rustup`).
 - starship, lazygit, lazydocker and k9s: they use their default config.
 - `sensei`: a binary in `~/.local/bin` with no known public installer; install it separately.
 
 ## Known gaps
 
-- `bootstrap.sh` has not been run end to end on a clean machine. On Linux, `install.sh` and loading zsh, tmux and git were tested in an Ubuntu 24.04 container.
-- `ivoryheart/tap/herdr-world` is a third-party tap: Linux builds are unconfirmed. If `brew bundle` fails on it, move the line into the `if OS.mac?` block.
-- The global npm packages in the `Brewfile` (`pnpm`, `yarn`) need an active Node: run `nvm install --lts` first if `brew bundle` complains.
+- `bootstrap.sh` has not been run end to end on a clean machine. `mise install` was tested on Ubuntu 24.04 under WSL 2; the macOS path has not been run yet.
+- Homebrew's own Ruby crashes at random under WSL 2 with kernel 6.18 (segfaults inside its garbage collector), which is why this setup no longer uses it on Linux.

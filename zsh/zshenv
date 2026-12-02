@@ -1,7 +1,7 @@
 # granted: `assume` has to be sourced to export credentials into the shell
 alias assume=". assume"
 
-# uv
+# ~/.local/bin: mise, claude, herdr
 export PATH="$HOME/.local/bin:$PATH"
 
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

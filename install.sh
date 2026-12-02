@@ -41,6 +41,7 @@ links=(
   "yazi/yazi.toml|$HOME/.config/yazi/yazi.toml"
   "rex|$HOME/.config/rex"
   "vscode/settings.json|$vscode_dir/settings.json"
+  "mise/config.toml|$HOME/.config/mise/config.toml"
   "opencode/opencode.json|$HOME/.config/opencode/opencode.json"
   "ssh/config|$HOME/.ssh/config"
 )
